@@ -1,0 +1,104 @@
+
+$ tree .
+Dockerfile
+main.py
+requirements.txt
+
+$ docker build -t demo-api:1.0 .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+Sending build context to Docker daemon   5.12kB
+Step 1/7 : FROM python:3.12-slim
+ ---> d764629ce0dd
+Step 2/7 : WORKDIR /app
+ ---> Using cache
+ ---> 6bc0f4d3828d
+Step 3/7 : COPY requirements.txt .
+ ---> b0695dc1785c
+Step 4/7 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Running in 06e5cd1c080e
+Collecting fastapi==0.165.1 (from -r requirements.txt (line 1))
+  Downloading fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn==0.55.0 (from -r requirements.txt (line 2))
+  Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting starlette>=1.6.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting pydantic>=2.9.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting click>=7.0 (from uvicorn==0.55.0->-r requirements.txt (line 2))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn==0.55.0->-r requirements.txt (line 2))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.165.1->-r requirements.txt (line 1))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Downloading fastapi-0.165.1-py3-none-any.whl (159 kB)
+Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 6.7 MB/s eta 0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.165.1 h11-0.16.0 idna-3.21 opentelemetry-api-1.46.1 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ ---> Removed intermediate container 06e5cd1c080e
+ ---> 4e3c945ea489
+Step 5/7 : COPY . .
+ ---> 18af54f35ef6
+Step 6/7 : EXPOSE 8000
+ ---> Running in d5168afefe33
+ ---> Removed intermediate container d5168afefe33
+ ---> 228a825f0a42
+Step 7/7 : CMD ["python", "main.py"]
+ ---> Running in 3fa26653df05
+ ---> Removed intermediate container 3fa26653df05
+ ---> 5dea82f1d98f
+Successfully built 5dea82f1d98f
+Successfully tagged demo-api:1.0
+
+$ docker run -d --name demo-api -p 8001:8000 demo-api:1.0
+baa16a4d12635ed91c0e711d02c3006a36abcd862874b01d5c3acb27c6a87ea4
+
+$ docker ps --filter name=demo-api
+NAMES      IMAGE          STATUS                  PORTS
+demo-api   demo-api:1.0   Up Less than a second   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+
+$ curl http://localhost:8001
+{"message":"Hello from a container!"}
+
+$ docker logs demo-api
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:50104 - "GET / HTTP/1.1" 200 OK
+INFO:     172.17.0.1:50108 - "GET / HTTP/1.1" 200 OK
+
+$ docker stop demo-api && docker rm demo-api
+demo-api

@@ -1,0 +1,20 @@
+{
+  "name": "contenedores-desde-cero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contenedores desde cero: Empaquetando ideas — presentación Reveal.js",
+  "scripts": {
+    "start": "http-server . -p 4000 -c-1 -o /index.html",
+    "serve": "http-server . -p 4000 -c-1",
+    "build": "bash scripts/build-site.sh",
+    "preview": "bash scripts/build-site.sh && http-server _site -p 4000 -c-1 -o /index.html"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "http-server": "^14.1.1",
+    "reveal.js": "^6.0.2"
+  }
+}
